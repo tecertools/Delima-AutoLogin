@@ -102,7 +102,7 @@
                     <TextBlock Grid.Row="1"
                                Text="{Binding Name}"
                                FontFamily="{DynamicResource NunitoFont}"
-                               FontSize="12.5"
+                               FontSize="14"
                                FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Foreground="{DynamicResource PrimaryTextBrush}" />
@@ -142,11 +142,11 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="← "
                                    FontWeight="Bold"
-                                   FontSize="13"
+                                   FontSize="14"
                                    VerticalAlignment="Center" />
                         <TextBlock Text="Kembali"
                                    FontWeight="SemiBold"
-                                   FontSize="13"
+                                   FontSize="14"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
@@ -237,7 +237,7 @@
                 <!-- Subtitle with Pupil Name -->
                 <TextBlock Text="{Binding PupilDisplayName, StringFormat='Hai {0}, sentuh 3 gambar mengikut turutan yang betul.'}"
                            Style="{StaticResource HelperTextStyle}"
-                           FontSize="13.5"
+                           FontSize="14"
                            TextAlignment="Center"
                            Margin="0,0,0,10" />
 
@@ -316,7 +316,7 @@
                     <TextBlock Text="{Binding StatusMessage}"
                                Foreground="#A80000"
                                FontWeight="SemiBold"
-                               FontSize="12.5"
+                               FontSize="14"
                                HorizontalAlignment="Center" />
                 </Border>
 
@@ -345,14 +345,14 @@
                         <TextBlock Text="{Binding LockoutMessage}"
                                    Foreground="#4C4A48"
                                    FontWeight="SemiBold"
-                                   FontSize="13"
+                                   FontSize="14"
                                    VerticalAlignment="Center"
                                    Margin="4,0,12,0" />
                         <Border Background="#797673" CornerRadius="4" Padding="8,2" VerticalAlignment="Center">
                             <TextBlock Text="{Binding LockoutTimeRemainingText}"
                                        Foreground="#FFFFFF"
                                        FontWeight="Bold"
-                                       FontSize="12" />
+                                       FontSize="14" />
                         </Border>
                     </StackPanel>
                 </Border>
@@ -396,7 +396,7 @@
                 <!-- Attempts Remaining Text -->
                 <TextBlock Grid.Column="0"
                            Text="{Binding AttemptsRemainingText}"
-                           FontSize="12.5"
+                           FontSize="14"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            VerticalAlignment="Center"
@@ -422,16 +422,16 @@
                 Padding="24,0">
             <Grid VerticalAlignment="Center">
                 <TextBlock Text="{Binding UpdatedDateText}"
-                           FontSize="11.5"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            HorizontalAlignment="Left" />
                 <TextBlock Text="tecertools Digital Solutions"
-                           FontSize="11"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            Opacity="0.65"
                            HorizontalAlignment="Center" />
                 <TextBlock Text="Masalah log masuk? Sila maklumkan kepada guru bertugas."
-                           FontSize="11.5"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            HorizontalAlignment="Right" />
             </Grid>

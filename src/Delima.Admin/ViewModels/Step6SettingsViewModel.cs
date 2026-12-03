@@ -32,6 +32,12 @@ public sealed partial class Step6SettingsViewModel : ObservableObject
     [ObservableProperty]
     private string _selectedBrowser = "Automatik (Utamakan Edge)";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdateUrlError), nameof(CanProceed))]
+    private string _updateUrl = "";
+
+    public string UpdateUrlError => UpdateLink.Validate(UpdateUrl) ?? "";
+
     public ObservableCollection<string> PinPolicyOptions { get; } =
     [
         "4 digit, kunci selepas 5 percubaan",
@@ -51,13 +57,14 @@ public sealed partial class Step6SettingsViewModel : ObservableObject
         "Google Chrome"
     ];
 
-    public bool CanProceed => Destinations.Count > 0;
+    public bool CanProceed => Destinations.Count > 0 && UpdateLink.Validate(UpdateUrl) is null;
 
     public Step6SettingsViewModel(AdminWizardState state)
     {
         _state = state;
         _idleResetSeconds = state.Config.IdleResetSeconds;
         _storeMaxAgeDays = state.Config.StoreMaxAgeDays;
+        _updateUrl = state.Config.UpdateUrl ?? "";
         _selectedBrowser = state.Config.PreferredBrowser switch
         {
             "edge" => "Microsoft Edge",
@@ -142,6 +149,7 @@ public sealed partial class Step6SettingsViewModel : ObservableObject
         _state.Config.Destinations = Destinations.ToList();
         _state.Config.IdleResetSeconds = IdleResetSeconds;
         _state.Config.StoreMaxAgeDays = StoreMaxAgeDays;
+        _state.Config.UpdateUrl = string.IsNullOrWhiteSpace(UpdateUrl) ? null : UpdateUrl.Trim();
         _state.Config.PreferredBrowser = SelectedBrowser switch
         {
             "Microsoft Edge" => "edge",

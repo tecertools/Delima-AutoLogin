@@ -61,7 +61,7 @@
                                    MaxWidth="550" />
                         <TextBlock Text="{Binding SchoolMotto}"
                                    FontFamily="{DynamicResource NunitoFont}"
-                                   FontSize="11.5"
+                                   FontSize="14"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                    TextTrimming="CharacterEllipsis"
                                    MaxWidth="550"
@@ -92,12 +92,12 @@
                                     <TextBlock Text="BM"
                                                Foreground="#FFFFFF"
                                                FontWeight="Bold"
-                                               FontSize="11.5" />
+                                               FontSize="14" />
                                 </Border>
                                 <TextBlock Text="EN"
                                            Foreground="{DynamicResource SecondaryTextBrush}"
                                            FontWeight="SemiBold"
-                                           FontSize="11.5"
+                                           FontSize="14"
                                            VerticalAlignment="Center"
                                            Margin="4,0,0,0" />
                             </StackPanel>
@@ -310,7 +310,7 @@
                                     Padding="12,10">
                                 <TextBlock Text="DELIMa 3.0"
                                            FontWeight="SemiBold"
-                                           FontSize="13.5"
+                                           FontSize="14"
                                            HorizontalAlignment="Center" />
                             </Border>
 
@@ -322,7 +322,7 @@
                                     Padding="12,10">
                                 <TextBlock Text="Classroom"
                                            FontWeight="SemiBold"
-                                           FontSize="13.5"
+                                           FontSize="14"
                                            HorizontalAlignment="Center" />
                             </Border>
                         </Grid>
@@ -338,16 +338,16 @@
                 Padding="32,0">
             <Grid VerticalAlignment="Center">
                 <TextBlock Text="{Binding UpdatedDateText}"
-                           FontSize="11.5"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            HorizontalAlignment="Left" />
                 <TextBlock Text="tecertools Digital Solutions"
-                           FontSize="11"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            Opacity="0.65"
                            HorizontalAlignment="Center" />
                 <TextBlock Text="Masalah log masuk? Sila maklumkan kepada guru bertugas."
-                           FontSize="11.5"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            HorizontalAlignment="Right" />
             </Grid>

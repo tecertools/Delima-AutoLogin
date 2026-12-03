@@ -29,7 +29,7 @@
     <!-- Text Colors (Fluent Type Hierarchy) -->
     <Color x:Key="InkColor">#1C1C1C</Color>
     <Color x:Key="Ink2Color">#5E5E5E</Color>
-    <Color x:Key="Ink3Color">#8D8D8D</Color>
+    <Color x:Key="Ink3Color">#6B6B6B</Color> <!-- was #8D8D8D (3.3:1); now ≥4.8:1 on all light surfaces -->
 
     <!-- Accent Brushes (Fluent Primary Green / MOE) -->
     <Color x:Key="PrimaryGreenColor">#056839</Color>
@@ -47,7 +47,7 @@
     <Color x:Key="SuccessBgColor">#DFF6DD</Color>
     <Color x:Key="SuccessTextColor">#107C10</Color>
     <Color x:Key="DisabledBgColor">#E0E0E0</Color>
-    <Color x:Key="DisabledTextColor">#A0A0A0</Color>
+    <Color x:Key="DisabledTextColor">#616161</Color> <!-- was #A0A0A0; upcoming wizard steps must stay readable -->
 
     <!-- Brushes -->
     <SolidColorBrush x:Key="StageBgBrush" Color="{StaticResource StageBgColor}" />

@@ -78,6 +78,13 @@ public sealed class AppConfig
 
     [JsonPropertyName("preferred_browser")]
     public string PreferredBrowser { get; set; } = "auto";
+
+    /// <summary>
+    /// Optional share link (Google Drive, OneDrive, Dropbox or any HTTPS URL) where the admin publishes the
+    /// latest encrypted school.dlmpack. Lab PCs poll it and re-provision themselves when it changes.
+    /// </summary>
+    [JsonPropertyName("update_url")]
+    public string? UpdateUrl { get; set; }
 }
 
 public sealed class DestinationConfig

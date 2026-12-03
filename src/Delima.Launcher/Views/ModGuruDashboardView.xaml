@@ -18,7 +18,7 @@
             <Setter Property="Height" Value="42" />
             <Setter Property="Margin" Value="0,0,0,3" />
             <Setter Property="Padding" Value="10,0" />
-            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontSize" Value="14" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="FontFamily" Value="{DynamicResource NunitoFont}" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -87,8 +87,8 @@
                         TabIndex="20"
                         AutomationProperties.Name="Keluar dari Mod Guru dan kembali ke skrin murid">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="← " FontSize="13" FontWeight="Bold" />
-                        <TextBlock Text="Kembali ke Murid" FontSize="13" FontWeight="SemiBold" />
+                        <TextBlock Text="← " FontSize="14" FontWeight="Bold" />
+                        <TextBlock Text="Kembali ke Murid" FontSize="14" FontWeight="SemiBold" />
                     </StackPanel>
                 </Button>
 
@@ -102,7 +102,7 @@
                             <TextBlock Text="Mod Guru"
                                        Foreground="#FFFFFF"
                                        FontWeight="Bold"
-                                       FontSize="11.5" />
+                                       FontSize="14" />
                         </Border>
                         <TextBlock Text="Panel Kawalan &amp; Tetapan Guru"
                                    FontFamily="{DynamicResource Baloo2Font}"
@@ -113,7 +113,7 @@
                     </StackPanel>
                     <TextBlock Text="{Binding SchoolName}"
                                FontFamily="{DynamicResource NunitoFont}"
-                               FontSize="11.5"
+                               FontSize="14"
                                Foreground="{DynamicResource SecondaryTextBrush}"
                                HorizontalAlignment="Center"
                                Margin="0,1,0,0" />
@@ -175,7 +175,7 @@
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🔑 " FontSize="14" Margin="0,0,8,0" />
-                            <TextBlock Text="Kata Laluan" FontSize="13.5" />
+                            <TextBlock Text="Kata Laluan" FontSize="14" />
                         </StackPanel>
                     </Button>
 
@@ -195,7 +195,7 @@
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🖼️ " FontSize="14" Margin="0,0,8,0" />
-                            <TextBlock Text="Kunci Gambar" FontSize="13.5" />
+                            <TextBlock Text="Kunci Gambar" FontSize="14" />
                         </StackPanel>
                     </Button>
 
@@ -215,7 +215,7 @@
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="➕ " FontSize="14" Margin="0,0,8,0" />
-                            <TextBlock Text="Tambah Murid" FontSize="13.5" />
+                            <TextBlock Text="Tambah Murid" FontSize="14" />
                         </StackPanel>
                     </Button>
 
@@ -235,7 +235,7 @@
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="🔓 " FontSize="14" Margin="0,0,8,0" />
-                            <TextBlock Text="Batal Kunci Semua" FontSize="13.5" />
+                            <TextBlock Text="Batal Kunci Semua" FontSize="14" />
                         </StackPanel>
                     </Button>
 
@@ -243,7 +243,7 @@
                     <Button Command="{Binding SelectTabCommand}"
                             CommandParameter="Diagnostics"
                             TabIndex="5"
-                            AutomationProperties.Name="Tab Diagnostik Kiosk">
+                            AutomationProperties.Name="Tab Diagnostik PC">
                         <Button.Style>
                             <Style TargetType="Button" BasedOn="{StaticResource TabNavButtonStyle}">
                                 <Style.Triggers>
@@ -255,7 +255,7 @@
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="📊 " FontSize="14" Margin="0,0,8,0" />
-                            <TextBlock Text="Diagnostik" FontSize="13.5" />
+                            <TextBlock Text="Diagnostik" FontSize="14" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -294,7 +294,7 @@
                             </Border.Style>
                             <TextBlock Text="{Binding FeedbackMessage}"
                                        FontWeight="SemiBold"
-                                       FontSize="13"
+                                       FontSize="14"
                                        TextWrapping="Wrap">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
@@ -442,11 +442,11 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Status Kunci Gambar: "
                                                FontWeight="SemiBold"
-                                               FontSize="13"
+                                               FontSize="14"
                                                Foreground="{DynamicResource SecondaryTextBrush}" />
                                     <TextBlock Text="{Binding StudentLockoutStatusText}"
                                                FontWeight="Bold"
-                                               FontSize="13"
+                                               FontSize="14"
                                                Foreground="{DynamicResource PrimaryTextBrush}" />
                                 </StackPanel>
                             </Border>
@@ -573,7 +573,7 @@
                                        Style="{DynamicResource ScreenHeadingStyle}"
                                        FontSize="20"
                                        Margin="0,0,0,4" />
-                            <TextBlock Text="Tindakan ini akan membatalkan semua sekatan cubaan gambar murid yang terkunci di komputer kiosk ini."
+                            <TextBlock Text="Tindakan ini akan membatalkan semua sekatan cubaan gambar murid yang terkunci di PC ini."
                                        Style="{DynamicResource HelperTextStyle}"
                                        TextWrapping="Wrap"
                                        Margin="0,0,0,18" />
@@ -634,7 +634,7 @@
                                 </Style>
                             </StackPanel.Style>
 
-                            <TextBlock Text="Laporan Diagnostik Kiosk"
+                            <TextBlock Text="Laporan Diagnostik PC"
                                        Style="{DynamicResource ScreenHeadingStyle}"
                                        FontSize="20"
                                        Margin="0,0,0,4" />
@@ -652,7 +652,7 @@
                                     Margin="0,0,0,18">
                                 <TextBlock Text="{Binding DiagnosticsSummary}"
                                            FontFamily="Consolas"
-                                           FontSize="12.5"
+                                           FontSize="14"
                                            LineHeight="18"
                                            Foreground="{DynamicResource PrimaryTextBrush}"
                                            TextWrapping="Wrap" />
@@ -681,18 +681,18 @@
                 BorderThickness="0,1,0,0"
                 Padding="32,0">
             <Grid VerticalAlignment="Center">
-                <TextBlock Text="Mod Guru — Kawalan Kiosk"
+                <TextBlock Text="Mod Guru"
                            Style="{DynamicResource HelperTextStyle}"
-                           FontSize="11.5"
+                           FontSize="14"
                            HorizontalAlignment="Left" />
                 <TextBlock Text="tecertools Digital Solutions"
-                           FontSize="11"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            Opacity="0.65"
                            HorizontalAlignment="Center" />
                 <TextBlock Text="Semua tindakan direkodkan dalam log audit setempat."
                            Style="{DynamicResource HelperTextStyle}"
-                           FontSize="11.5"
+                           FontSize="14"
                            HorizontalAlignment="Right" />
             </Grid>
         </Border>

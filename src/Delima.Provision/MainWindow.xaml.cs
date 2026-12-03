@@ -22,6 +22,9 @@ public partial class MainWindow : Window
         {
             AdminPasswordBox.Password = _viewModel.Passphrase;
         }
+
+        // Cursor starts in the password box: type, press Enter, done.
+        Loaded += (_, _) => AdminPasswordBox.Focus();
     }
 
     private void OnPasswordChanged(object sender, RoutedEventArgs e)

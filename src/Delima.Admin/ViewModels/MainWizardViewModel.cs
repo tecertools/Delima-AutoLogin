@@ -83,7 +83,7 @@ public sealed partial class MainWizardViewModel : ObservableObject
                 3 => Step3Vm.ValidationMessage,
                 4 => Step4Vm.ActiveSubView == "Consent" ? Step4Vm.ConsentValidationMessage : "",
                 5 => "",
-                6 => Step6Vm.CanProceed ? "" : "Sekurang-kurangnya satu destinasi diperlukan.",
+                6 => Step6Vm.Destinations.Count == 0 ? "Sekurang-kurangnya satu destinasi diperlukan." : Step6Vm.UpdateUrlError,
                 7 => "",
                 _ => ""
             };

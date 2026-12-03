@@ -19,10 +19,10 @@ public sealed class ProvisionOptions
     // Streamlined Installation & Shortcut Options
     public bool InstallLauncher { get; set; } = true;
     public bool CreateDesktopShortcut { get; set; } = true;
-    public bool EnableKioskStartup { get; set; } = false;
-    public bool ApplyBrowserPolicies { get; set; } = false; // Strictly opt-in per PRD §8.3
+    public bool EnableAutoStart { get; set; } = false;
+    public bool RunRemoteUpdate { get; set; }
     public bool RemoveBrowserPolicies { get; set; } = false;
-    public string PreferredBrowser { get; set; } = "chrome"; // "chrome", "edge", "auto"
+    public string? PreferredBrowser { get; set; } // null = keep the admin tool's choice from the bundle; else "chrome", "edge", "auto"
     public string? LauncherSourcePath { get; set; }
     public string? InstallDestinationPath { get; set; }
 
@@ -78,18 +78,20 @@ public sealed class ProvisionOptions
             {
                 options.CreateDesktopShortcut = false;
             }
-            else if (arg.Equals("--kiosk", StringComparison.OrdinalIgnoreCase))
+            else if (arg.Equals("--update", StringComparison.OrdinalIgnoreCase))
             {
-                options.EnableKioskStartup = true;
+                options.RunRemoteUpdate = true;
+            }
+            else if (arg.Equals("--autostart", StringComparison.OrdinalIgnoreCase) ||
+                     arg.Equals("--kiosk", StringComparison.OrdinalIgnoreCase)) // --kiosk: legacy alias
+            {
+                options.EnableAutoStart = true;
             }
             else if (arg.Equals("--apply-policy", StringComparison.OrdinalIgnoreCase) ||
-                     arg.Equals("--policy", StringComparison.OrdinalIgnoreCase))
+                     arg.Equals("--policy", StringComparison.OrdinalIgnoreCase) ||
+                     arg.Equals("--no-policy", StringComparison.OrdinalIgnoreCase))
             {
-                options.ApplyBrowserPolicies = true;
-            }
-            else if (arg.Equals("--no-policy", StringComparison.OrdinalIgnoreCase))
-            {
-                options.ApplyBrowserPolicies = false;
+                // Browser lockdown policies were removed in v2.4; accepted and ignored so old scripts keep working.
             }
             else if (arg.Equals("--remove-policy", StringComparison.OrdinalIgnoreCase) ||
                      arg.Equals("--remove-policies", StringComparison.OrdinalIgnoreCase) ||
@@ -153,10 +155,9 @@ public sealed class ProvisionOptions
               --install-dir <laluan>      Direktori pemasangan aplikasi (lalai: %ProgramFiles%\DELIMa Launcher)
               --no-install                Jangan pasang/salin Delima.Launcher.exe ke Program Files
               --no-shortcut               Jangan cipta pintasan pada Desktop
-              --kiosk                     Daftar autostart semasa log masuk (Mod Kiosk)
-              --apply-policy              Kuatkuasakan sekatan pelayar makmal (sekat semua URL luar di seluruh PC)
-              --remove-policy             Padam sekatan pelayar makmal (nyahkan dasar sekatan HKLM Chrome & Edge)
-              --no-policy                 Jangan kuatkuasakan dasar keselamatan pelayar makmal
+              --autostart                 Buka pelancar secara automatik semasa murid log masuk Windows
+              --update                    Semak pautan kemas kini jauh dan kemas kini senarai murid jika berubah
+              --remove-policy             Padam sekatan pelayar lama daripada versi terdahulu (HKLM Chrome & Edge)
               --checklist, -c <laluan>    Laluan ke fail senarai semak makmal (lab_checklist.csv)
               --pupil-account, -a <nama>  Nama akaun murid Windows untuk ACL (lalai: Murid)
               --dry-run                   Nyahsulit dan sahkan pakej tanpa menulis storan ke cakera
