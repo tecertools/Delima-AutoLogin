@@ -55,21 +55,21 @@
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
                             <TextBlock Text="Kod Guru: "
                                        FontWeight="Bold"
-                                       FontSize="13"
+                                       FontSize="14"
                                        Foreground="{DynamicResource SecondaryTextBrush}" />
                             <TextBlock Text="{Binding ErrorCode}"
                                        FontWeight="Bold"
-                                       FontSize="13"
+                                       FontSize="14"
                                        Foreground="{DynamicResource PrimaryTextBrush}" />
                             <TextBlock Text=" — "
-                                       FontSize="13"
+                                       FontSize="14"
                                        Foreground="{DynamicResource SecondaryTextBrush}" />
                             <TextBlock Text="{Binding ConditionDescription}"
-                                       FontSize="13"
+                                       FontSize="14"
                                        Foreground="{DynamicResource SecondaryTextBrush}" />
                         </StackPanel>
                         <TextBlock Text="{Binding TeacherAction}"
-                                   FontSize="12"
+                                   FontSize="14"
                                    FontStyle="Italic"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                    TextAlignment="Center"

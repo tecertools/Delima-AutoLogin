@@ -63,13 +63,13 @@
                         <TextBlock x:Name="PupilNameText"
                                    Text="Nama Murid"
                                    FontWeight="SemiBold"
-                                   FontSize="13"
+                                   FontSize="16"
                                    Foreground="{DynamicResource PrimaryTextBrush}"
                                    TextTrimming="CharacterEllipsis"
-                                   MaxWidth="200" />
+                                   MaxWidth="260" />
                         <TextBlock x:Name="SubtitleText"
                                    Text="DELIMa 3.0"
-                                   FontSize="10.5"
+                                   FontSize="14"
                                    FontWeight="Normal"
                                    Foreground="{DynamicResource SecondaryTextBrush}" />
                     </StackPanel>
@@ -92,10 +92,10 @@
                         </Style>
                     </Button.Resources>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="🚪 " FontSize="12" VerticalAlignment="Center" Margin="0,0,3,0" />
+                        <TextBlock Text="🚪 " FontSize="16" VerticalAlignment="Center" Margin="0,0,3,0" />
                         <TextBlock x:Name="LogoutText"
                                    Text="Selesai"
-                                   FontSize="12"
+                                   FontSize="16"
                                    FontWeight="SemiBold"
                                    VerticalAlignment="Center" />
                     </StackPanel>
@@ -138,10 +138,10 @@
                     Padding="10,6"
                     Visibility="Visible">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <TextBlock Text="👉 " FontSize="12" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="👉 " FontSize="16" VerticalAlignment="Center" Margin="0,0,4,0" />
                     <TextBlock x:Name="ConsentPromptText"
                                Text="Lihat nama kamu. Kalau betul, tekan butang biru di bawah."
-                               FontSize="11.5"
+                               FontSize="16"
                                FontWeight="SemiBold"
                                Foreground="#005FB8"
                                TextWrapping="Wrap"

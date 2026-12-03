@@ -73,7 +73,7 @@
         </Style>
 
         <Style x:Key="KeypadActionButtonStyle" TargetType="Button" BasedOn="{StaticResource KeypadButtonStyle}">
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="14" />
             <Setter Property="FontFamily" Value="{DynamicResource NunitoFont}" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
         </Style>
@@ -109,8 +109,8 @@
                         TabIndex="20"
                         AutomationProperties.Name="Kembali ke skrin sebelumnya">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="← " FontSize="13" FontWeight="Bold" />
-                        <TextBlock Text="Kembali" FontSize="13" FontWeight="SemiBold" />
+                        <TextBlock Text="← " FontSize="14" FontWeight="Bold" />
+                        <TextBlock Text="Kembali" FontSize="14" FontWeight="SemiBold" />
                     </StackPanel>
                 </Button>
 
@@ -123,7 +123,7 @@
                     <TextBlock Text="Mod Kawalan Guru"
                                Foreground="{DynamicResource PrimaryTextBrush}"
                                FontWeight="SemiBold"
-                               FontSize="13" />
+                               FontSize="14" />
                 </Border>
 
                 <!-- Right: School Crest -->
@@ -285,7 +285,7 @@
                         <TextBlock Text="{Binding ErrorMessage}"
                                    Foreground="#A80000"
                                    FontWeight="SemiBold"
-                                   FontSize="12.5"
+                                   FontSize="14"
                                    TextAlignment="Center" />
                     </Border>
 
@@ -300,7 +300,7 @@
                             <TextBlock Text="{Binding LockoutMessage}"
                                        Foreground="#4C4A48"
                                        FontWeight="SemiBold"
-                                       FontSize="12.5"
+                                       FontSize="14"
                                        TextAlignment="Center"
                                        TextWrapping="Wrap"
                                        Margin="0,0,0,4" />
@@ -398,7 +398,7 @@
                     <!-- REMAINING ATTEMPTS TEXT -->
                     <TextBlock Text="{Binding AttemptsRemainingText}"
                                Style="{DynamicResource HelperTextStyle}"
-                               FontSize="12"
+                               FontSize="14"
                                TextAlignment="Center"
                                Margin="0,0,0,14" />
 
@@ -422,18 +422,18 @@
                 BorderThickness="0,1,0,0"
                 Padding="32,0">
             <Grid VerticalAlignment="Center">
-                <TextBlock Text="Mod Guru — Kawalan Kiosk"
+                <TextBlock Text="Mod Guru"
                            Style="{DynamicResource HelperTextStyle}"
-                           FontSize="11.5"
+                           FontSize="14"
                            HorizontalAlignment="Left" />
                 <TextBlock Text="tecertools Digital Solutions"
-                           FontSize="11"
+                           FontSize="14"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            Opacity="0.65"
                            HorizontalAlignment="Center" />
                 <TextBlock Text="Kunci automatik selepas 5 percubaan tidak sah"
                            Style="{DynamicResource HelperTextStyle}"
-                           FontSize="11.5"
+                           FontSize="14"
                            HorizontalAlignment="Right" />
             </Grid>
         </Border>
