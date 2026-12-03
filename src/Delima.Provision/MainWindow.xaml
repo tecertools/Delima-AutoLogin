@@ -110,11 +110,15 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- Defaults suit almost every lab; kept folded so each PC is just password + Enter -->
+                    <Expander Header="Tetapan lanjutan (pilihan)" IsExpanded="False" Margin="0,0,0,12"
+                              AutomationProperties.Name="Tetapan lanjutan">
+                    <StackPanel Margin="0,8,0,0">
                     <!-- Card 3: Browser Selection -->
                     <Border Style="{StaticResource SettingsCard}">
                         <StackPanel>
                             <TextBlock Text="Pilihan Pelayar Web (Web Browser)" Style="{StaticResource FieldLabel}"/>
-                            <TextBlock Text="Pilih pelayar yang akan digunakan oleh murid semasa log masuk:" FontSize="11.5" Foreground="{StaticResource Ink2Brush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="Biasanya biarkan 'Ikut tetapan Alat Pentadbir'. Tukar hanya untuk PC ini:" FontSize="11.5" Foreground="{StaticResource Ink2Brush}" Margin="0,0,0,8"/>
                             
                             <ComboBox ItemsSource="{Binding BrowserOptionsList}" 
                                       SelectedItem="{Binding SelectedBrowser}"
@@ -130,13 +134,11 @@
                                       IsChecked="{Binding InstallLauncher}"/>
                             <CheckBox Content="Cipta ikon pintasan pada Desktop untuk semua murid (Public Desktop)" 
                                       IsChecked="{Binding CreateDesktopShortcut}"/>
-                            <CheckBox Content="Mulakan secara automatik semasa murid log masuk (Mod Kiosk)" 
-                                      IsChecked="{Binding EnableKioskStartup}"/>
-                            <CheckBox Content="Kuatkuasakan sekatan pelayar makmal (Kiosk: sekat semua URL luar selain DELIMa di seluruh PC)" 
-                                      IsChecked="{Binding ApplyBrowserPolicies}"/>
+                            <CheckBox Content="Buka pelancar secara automatik semasa murid log masuk Windows" 
+                                      IsChecked="{Binding EnableAutoStart}"/>
 
-                            <!-- Utility Unblock Action -->
-                            <Button Content="🔓 Nyahkan Sekatan Pelayar (Padam Dasar Makmal)"
+                            <!-- Cleanup for PCs set up with v2.3 or earlier, which could apply browser lockdown policies -->
+                            <Button Content="🔓 Padam sekatan pelayar lama (versi 2.3 dan terdahulu)"
                                     HorizontalAlignment="Left"
                                     Margin="0,8,0,0"
                                     Padding="10,4"
@@ -149,6 +151,8 @@
                                     Command="{Binding RemoveBrowserPoliciesCommand}"/>
                         </StackPanel>
                     </Border>
+                    </StackPanel>
+                    </Expander>
 
                     <!-- Execution Progress (when busy) -->
                     <Border Style="{StaticResource SettingsCard}" Background="#FAFAFA" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
@@ -160,8 +164,9 @@
                     </Border>
 
                     <!-- Main Action Button -->
-                    <Button Content="🚀 Sediakan Komputer Ini Sekarang" 
+                    <Button Content="🚀 Sediakan Komputer Ini Sekarang  (Enter)" 
                             Style="{StaticResource PrimaryButton}" 
+                            IsDefault="True"
                             Height="46" FontSize="15" Margin="0,8,0,0"
                             IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"
                             Command="{Binding ExecuteProvisioningCommand}"/>

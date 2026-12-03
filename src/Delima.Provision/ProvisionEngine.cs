@@ -290,8 +290,28 @@ public static class ProvisionEngine
                 };
             }
 
+            // Remote update: follow the bundle's link, or switch off if the admin removed it.
+            if (!options.DryRun)
+            {
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(payload.Config.UpdateUrl))
+                    {
+                        RemoteUpdate.Disable(targetDir, outWriter);
+                    }
+                    else
+                    {
+                        RemoteUpdate.Enable(options, targetDir, payload.Config.UpdateUrl, passphraseBuffer.PasswordSpan, bundleBytes, outWriter);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    outWriter.WriteLine($"[AMARAN] Gagal menyediakan kemas kini jauh: {ex.Message}");
+                }
+            }
+
             // ================================================================
-            // Step 6: Install Delima.Launcher & Create Desktop Shortcuts / Policies
+            // Step 6: Install Delima.Launcher & Create Desktop Shortcuts
             // ================================================================
             progressCallback?.Invoke(5, "Memasang Pelancar DELIMa & menyediakan pintasan Desktop...");
 
@@ -424,7 +444,7 @@ public static class ProvisionEngine
                         targetPath: executableToLink,
                         shortcutName: "DELIMa Smart Launcher",
                         publicDesktop: true,
-                        arguments: options.EnableKioskStartup ? "--kiosk" : null);
+                        arguments: null);
 
                     ShortcutHelper.CreateStartMenuShortcut(
                         targetPath: executableToLink,
@@ -438,34 +458,20 @@ public static class ProvisionEngine
                 }
             }
 
-            // 3. Configure Kiosk Startup
-            if (options.EnableKioskStartup)
+            // 3. Open the launcher automatically at Windows sign-in
+            if (options.EnableAutoStart)
             {
                 try
                 {
                     LaunchAtLogonConfigurator.Enable(
                         executablePath: executableToLink,
-                        arguments: "--kiosk",
+                        arguments: null,
                         machineWide: true);
                 }
                 catch (Exception ex)
                 {
-                    outWriter.WriteLine($"[AMARAN] Gagal mendaftarkan Mod Kiosk semasa log masuk: {ex.Message}");
+                    outWriter.WriteLine($"[AMARAN] Gagal mendaftarkan pelancar automatik semasa log masuk: {ex.Message}");
                 }
-            }
-        }
-
-        // 4. Configure Browser Policies
-        if (options.ApplyBrowserPolicies)
-        {
-            try
-            {
-                BrowserPolicyConfigurator.ApplyPolicies(BrowserKind.Chrome);
-                BrowserPolicyConfigurator.ApplyPolicies(BrowserKind.Edge);
-            }
-            catch (Exception ex)
-            {
-                outWriter.WriteLine($"[AMARAN] Gagal menetapkan dasar pelayar: {ex.Message}");
             }
         }
 

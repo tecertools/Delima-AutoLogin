@@ -208,8 +208,14 @@ public static class UiaHelper
                             new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Hyperlink),
                             new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text),
                             new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Group),
-                            new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Custom));
-                        var buttons = searchContainer.FindAll(TreeScope.Descendants, condition);
+                            new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Custom),
+                            new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.MenuItem));
+                        // DELIMa landing (Dec 2026): "Log Masuk ke DELIMa" only opens a menu; its "Log masuk" item starts Google sign-in.
+                        // Try menu items first, else every poll re-clicks the toggle and closes the menu again.
+                        var buttons = searchContainer.FindAll(TreeScope.Descendants, condition)
+                            .Cast<AutomationElement>()
+                            .OrderBy(e => SafeControlType(e) == ControlType.MenuItem ? 0 : 1)
+                            .ToList();
 
                         foreach (AutomationElement btn in buttons)
                         {
@@ -275,6 +281,11 @@ public static class UiaHelper
         }
 
         return false;
+    }
+
+    private static ControlType? SafeControlType(AutomationElement e)
+    {
+        try { return e.Current.ControlType; } catch { return null; }
     }
 
     /// <summary>

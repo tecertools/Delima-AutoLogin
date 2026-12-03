@@ -142,6 +142,29 @@
                     </Grid>
                 </Grid>
             </Border>
+
+            <!-- Remote roster update -->
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel>
+                    <TextBlock Text="Kemas Kini Jauh (pilihan)" FontWeight="SemiBold" FontSize="13" />
+                    <TextBlock TextWrapping="Wrap" FontSize="11.5" Foreground="{StaticResource Ink2Brush}" Margin="0,2,0,10"
+                               Text="Muat naik fail school.dlmpack ke Google Drive atau OneDrive, kongsi sebagai 'Sesiapa yang ada pautan', dan tampal pautan di sini. PC makmal akan menyemak pautan ini setiap jam dan mengemas kini senarai murid secara automatik. Untuk kemas kini seterusnya, ganti fail yang sama (pautan tidak berubah)." />
+                    <TextBox Text="{Binding UpdateUrl, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.Name="Pautan kemas kini jauh" />
+                    <TextBlock Text="{Binding UpdateUrlError}" Foreground="#B91C1C" FontSize="11.5" Margin="0,3,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="Fail ini disulitkan dengan kata laluan pentadbir — selamat dikongsi melalui pautan." FontSize="11.5" Foreground="{StaticResource Ink2Brush}" Margin="0,3,0,0" />
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -15,6 +15,12 @@ public partial class App : Application
         var options = ProvisionOptions.Parse(args);
 
         // If command-line arguments are provided, run headless CLI engine
+        if (options.RunRemoteUpdate)
+        {
+            Shutdown(RemoteUpdate.Run(options.TargetDirectory));
+            return;
+        }
+
         if (ProvisionOptions.HasCommandLineArgs(args))
         {
             var result = ProvisionEngine.Execute(options);

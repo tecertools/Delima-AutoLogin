@@ -326,7 +326,7 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Grid.Column="0"
-                           Text="🔒 Selamat &amp; Terpelihara • Log masuk automatik dengan profil terpencil (Kiosk Lab Mode)"
+                           Text="🔒 Selamat &amp; Terpelihara • Log masuk automatik dengan profil terpencil"
                            FontFamily="{DynamicResource NunitoFont}"
                            FontSize="11.5"
                            Foreground="{DynamicResource SecondaryTextBrush}"

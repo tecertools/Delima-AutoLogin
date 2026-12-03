@@ -31,17 +31,15 @@ public sealed partial class ProvisionViewModel : ObservableObject
     private bool _createDesktopShortcut = true;
 
     [ObservableProperty]
-    private bool _enableKioskStartup = false;
+    private bool _enableAutoStart = false;
 
     [ObservableProperty]
-    private bool _applyBrowserPolicies = false; // Strictly opt-in per PRD §8.3
-
-    [ObservableProperty]
-    private string _selectedBrowser = "Google Chrome (Disyorkan)";
+    private string _selectedBrowser = "Ikut tetapan Alat Pentadbir";
 
     public ObservableCollection<string> BrowserOptionsList { get; } =
     [
-        "Google Chrome (Disyorkan)",
+        "Ikut tetapan Alat Pentadbir",
+        "Google Chrome",
         "Microsoft Edge",
         "Automatik"
     ];
@@ -92,25 +90,26 @@ public sealed partial class ProvisionViewModel : ObservableObject
     {
         InstallLauncher = _options.InstallLauncher;
         CreateDesktopShortcut = _options.CreateDesktopShortcut;
-        EnableKioskStartup = _options.EnableKioskStartup;
-        ApplyBrowserPolicies = _options.ApplyBrowserPolicies;
+        EnableAutoStart = true; // GUI default: pupils should land on the launcher at Windows sign-in
         SelectedBrowser = _options.PreferredBrowser switch
         {
             "edge" => "Microsoft Edge",
             "auto" => "Automatik",
-            _ => "Google Chrome (Disyorkan)"
+            "chrome" => "Google Chrome",
+            _ => "Ikut tetapan Alat Pentadbir"
         };
 
         AutoDetectPack();
     }
 
-    public string GetBrowserKey()
+    public string? GetBrowserKey()
     {
         return SelectedBrowser switch
         {
             "Microsoft Edge" => "edge",
             "Automatik" => "auto",
-            _ => "chrome"
+            "Google Chrome" => "chrome",
+            _ => null
         };
     }
 
@@ -178,7 +177,7 @@ public sealed partial class ProvisionViewModel : ObservableObject
         ProgressPercentage = 5;
         CurrentStepDescription = "Memulakan proses persediaan...";
 
-        string browserKey = GetBrowserKey();
+        string? browserKey = GetBrowserKey();
 
         var execOptions = new ProvisionOptions
         {
@@ -186,8 +185,7 @@ public sealed partial class ProvisionViewModel : ObservableObject
             Passphrase = Passphrase,
             InstallLauncher = InstallLauncher,
             CreateDesktopShortcut = CreateDesktopShortcut,
-            EnableKioskStartup = EnableKioskStartup,
-            ApplyBrowserPolicies = ApplyBrowserPolicies,
+            EnableAutoStart = EnableAutoStart,
             PreferredBrowser = browserKey,
             Quiet = true,
             PupilAccount = _options.PupilAccount,
@@ -230,7 +228,8 @@ public sealed partial class ProvisionViewModel : ObservableObject
                 {
                     "edge" => "Microsoft Edge",
                     "auto" => "Automatik",
-                    _ => "Google Chrome"
+                    "chrome" => "Google Chrome",
+                    _ => "Ikut tetapan Alat Pentadbir"
                 };
                 ResultLauncherPath = result.InstalledLauncherPath;
             }

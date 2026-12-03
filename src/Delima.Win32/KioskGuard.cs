@@ -1,18 +1,10 @@
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-
 namespace Delima.Win32;
 
 /// <summary>
-/// Hardens the kiosk session by intercepting system hotkeys and providing the
-/// dual-layer injection protection shield (BlockInput + TopmostOverlay) specified in §4.2.
+/// Dual-layer injection protection shield (BlockInput + TopmostOverlay) specified in §4.2.
 /// </summary>
-public sealed class KioskGuard : IDisposable
+public static class KioskGuard
 {
-    private IntPtr _hookId = IntPtr.Zero;
-    private NativeMethods.LowLevelKeyboardProc? _hookProc;
-    private bool _disposed;
-
     /// <summary>
     /// Scope returned when engaging injection protection. Disposing this scope
     /// removes the overlay and unblocks input.
@@ -49,33 +41,6 @@ public sealed class KioskGuard : IDisposable
     }
 
     /// <summary>
-    /// Installs a low-level keyboard hook to suppress Alt+Tab, Win keys, and Alt+F4.
-    /// </summary>
-    public void EnableKioskHook()
-    {
-        if (_hookId != IntPtr.Zero) return;
-
-        _hookProc = HookCallback;
-        using var curProcess = Process.GetCurrentProcess();
-        using var curModule = curProcess.MainModule;
-        var hMod = NativeMethods.GetModuleHandle(curModule?.ModuleName);
-        _hookId = NativeMethods.SetWindowsHookEx(NativeMethods.WH_KEYBOARD_LL, _hookProc, hMod, 0);
-    }
-
-    /// <summary>
-    /// Unhooks the low-level keyboard hook.
-    /// </summary>
-    public void DisableKioskHook()
-    {
-        if (_hookId != IntPtr.Zero)
-        {
-            NativeMethods.UnhookWindowsHookEx(_hookId);
-            _hookId = IntPtr.Zero;
-            _hookProc = null;
-        }
-    }
-
-    /// <summary>
     /// Engages the injection shield (TopmostOverlay + BlockInput) for the duration of the returned scope.
     /// §4.2: BlockInput is attempted and tracked (denied on standard non-elevated accounts),
     /// while the TopmostOverlay provides the guaranteed focus-protection defense.
@@ -103,42 +68,5 @@ public sealed class KioskGuard : IDisposable
         }
 
         return new InjectionShieldScope(overlay, blockInputGranted);
-    }
-
-    private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
-    {
-        if (nCode >= 0)
-        {
-            var kb = Marshal.PtrToStructure<NativeMethods.KBDLLHOOKSTRUCT>(lParam);
-            var isAltDown = (kb.flags & NativeMethods.LLKHF_ALTDOWN) != 0;
-
-            // Suppress Windows keys
-            if (kb.vkCode is NativeMethods.VK_LWIN or NativeMethods.VK_RWIN)
-            {
-                return (IntPtr)1;
-            }
-
-            // Suppress Alt+Tab, Alt+Esc, Alt+F4
-            if (isAltDown && kb.vkCode is NativeMethods.VK_TAB or NativeMethods.VK_ESCAPE or NativeMethods.VK_F4)
-            {
-                return (IntPtr)1;
-            }
-
-            // Suppress Ctrl+Esc (Start menu shortcut)
-            var isCtrlDown = (NativeMethods.GetKeyState((int)NativeMethods.VK_CONTROL) & 0x8000) != 0;
-            if (isCtrlDown && kb.vkCode == NativeMethods.VK_ESCAPE)
-            {
-                return (IntPtr)1;
-            }
-        }
-
-        return NativeMethods.CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
-    }
-
-    public void Dispose()
-    {
-        if (_disposed) return;
-        _disposed = true;
-        DisableKioskHook();
     }
 }

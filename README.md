@@ -114,7 +114,8 @@ For young children who cannot easily locate special characters like `@` or `-` o
 * 🛑 **Topmost Focus-Stealing Guard**: A transparent barrier overlays the screen during the brief injection window to ensure background keystroke leakage cannot occur if focus shifts.
 * 🧙 **7-Step Admin Wizard (`Delima.Admin`)**: A guided GUI for ICT Coordinators (Guru Penyelaras ICT) to import CSV rosters, match passwords, configure school crest and colors, and export encrypted USB provisioning bundles.
 * 🚀 **Rapid Lab Provisioning (`Delima.Provision`)**: Deploy the encrypted bundle across 20–40 lab PCs from a single USB drive in under 90 minutes.
-* 🏫 **Kiosk Lockdown & Mod Guru**: Optional full-screen kiosk guard to prevent young pupils from roaming the Windows desktop, accompanied by an instant 4-digit PIN override for teachers (`Mod Guru`).
+* ☁️ **Remote Roster Updates**: Put the encrypted `school.dlmpack` on Google Drive, OneDrive or a school share; lab PCs check the link hourly and update themselves — no pendrive round after the first setup.
+* 🏫 **Mod Guru**: Instant 4-digit PIN override for teachers. No browser policies or network rules are changed on lab PCs.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -142,7 +143,7 @@ Delima-AutoLogin/
 │   ├── Delima.Admin/          # 7-Step setup wizard for School ICT Coordinators (WPF)
 │   ├── Delima.Core/           # Domain models, AES-GCM crypto, DPAPI store, audit log
 │   ├── Delima.Import/         # Student roster CSV parser, validator & dry-run engine
-│   ├── Delima.Launcher/       # Student-facing kiosk launcher with visual PIN & Mod Guru (WPF)
+│   ├── Delima.Launcher/       # Student-facing launcher with visual PIN & Mod Guru (WPF)
 │   ├── Delima.Provision/      # Pendrive-based lab workstation provisioning tool
 │   └── Delima.Win32/          # Native P/Invoke, SendInput injection & UI Automation verifier
 ├── tests/                     # Comprehensive xUnit test suite (410+ tests)
@@ -280,7 +281,6 @@ DELIMa Smart Launcher was designed specifically to prioritize pupil privacy and 
 - [x] Multi-school visual theming and 20 animal avatars
 - [x] Inno Setup single-installer script & CI/CD pipeline
 - [ ] Measure Microsoft Edge window title strings in live lab environments
-- [ ] Multi-monitor full-screen kiosk handling
 - [ ] Engage BSTP / State ICT regarding official policy alignment (T0.1)
 - [ ] Re-evaluate web-based Normal SSO when upstream OAuth prefill parameters become available
 

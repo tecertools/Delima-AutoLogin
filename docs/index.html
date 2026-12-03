@@ -210,7 +210,7 @@
           </a>
           <a href="#step-11" class="nav-step-item" data-step="11">
             <span class="nav-step-num">11</span>
-            <span class="nav-step-title">Pengukuhan Keselamatan & Kiosk</span>
+            <span class="nav-step-title">Kemas Kini dari Jauh</span>
             <span class="nav-step-check">✓</span>
           </a>
         </div>
@@ -631,13 +631,17 @@
 
           <div class="step-card-body">
             <p class="instruction-lead">
-              Pasangkan aplikasi pada setiap PC makmal komputer dengan konfigurasi mesra murid dan sekatan keselamatan pelayar web.
+              Pasangkan aplikasi pada setiap PC makmal komputer. Tiada tetapan rangkaian atau pelayar diubah.
             </p>
 
             <ul class="substep-list">
               <li class="substep-item">
                 <span class="substep-number">1</span>
                 <div class="substep-content">
+                  <div class="substep-title">Pilihan: PC makmal tidak memerlukan pemasang ini</div>
+                  <div class="substep-desc" style="margin-bottom:8px;">
+                    Cara paling pantas ialah terus ke Langkah 10: pendrive daripada Alat Pentadbir memasang segala-galanya dalam kira-kira 1 minit setiap PC. Gunakan pemasang di bawah hanya jika anda lebih suka.
+                  </div>
                   <div class="substep-title">Pilih Komponen "PC Makmal" (Lab PC)</div>
                   <div class="substep-desc">
                     Semasa menjalankan installer di PC makmal, pilih pilihan <strong>"PC Makmal"</strong>. Ini akan memasang <code>Delima.Launcher.exe</code> (antara muka murid) dan <code>Delima.Provision.exe</code> (alat konfigurasi makmal).
@@ -647,12 +651,9 @@
               <li class="substep-item">
                 <span class="substep-number">2</span>
                 <div class="substep-content">
-                  <div class="substep-title">Tandakan Pilihan Tambahan (*Tasks*):</div>
+                  <div class="substep-title">Pilihan Tambahan (*Tasks*):</div>
                   <div class="substep-desc">
-                    <ul style="margin-top: 6px; padding-left: 18px; line-height: 1.6;">
-                      <li><strong>[✓] Mulakan semasa log masuk (Mod Kiosk):</strong> Memastikan DELIMa Smart Launcher dibuka secara automatik setiap kali murid log masuk Windows.</li>
-                      <li><strong>[✓] Guna dasar Edge / Chrome sekolah:</strong> Melumpuhkan fungsi simpan kata laluan pelayar dan menyekat mod Incognito/InPrivate supaya murid tidak dapat mengubah tetapan keselamatan.</li>
-                    </ul>
+                    <strong>[✓] Buka pelancar secara automatik semasa log masuk Windows</strong> — disyorkan supaya murid terus nampak skrin pilih kelas.
                   </div>
                 </div>
               </li>
@@ -675,7 +676,7 @@
                   <span class="mockup-dot yellow"></span>
                   <span class="mockup-dot green"></span>
                 </div>
-                <div class="mockup-title">Inno Setup — Pemasangan PC Makmal & Dasar Sekatan Pelayar</div>
+                <div class="mockup-title">Inno Setup — Pemasangan PC Makmal</div>
                 <div>📷 Tangkapan Skrin 04</div>
               </div>
               <div class="mockup-body">
@@ -683,15 +684,15 @@
                 <div class="image-placeholder-fallback">
                   <div class="placeholder-icon-wrap">🖥️</div>
                   <span class="placeholder-badge">Placeholder Tangkapan Skrin</span>
-                  <div class="placeholder-title">Skrin Tetapan Tugasan PC Makmal (Kiosk & Browser Policies)</div>
+                  <div class="placeholder-title">Skrin Pilihan Tugasan PC Makmal</div>
                   <p class="placeholder-meta">
-                    Tangkapan skrin pilihan Inno Setup yang menunjukkan kotak pilihan <em>Startup Kiosk</em> dan sekatan dasar pendaftaran pelayar <em>Edge/Chrome Policy</em>.
+                    Tangkapan skrin pilihan Inno Setup yang menunjukkan kotak pilihan buka secara automatik semasa log masuk.
                   </p>
                   <div class="placeholder-file-tag">📁 docs/assets/screenshots/langkah-04-pemasangan-makmal.png</div>
                 </div>
               </div>
               <div class="mockup-caption">
-                <span>Rajah 4.1: Menetapkan dasar keselamatan pelayar dan permulaan automatik (Kiosk).</span>
+                <span>Rajah 4.1: Memilih permulaan automatik pelancar.</span>
                 <span style="font-size: 0.72rem; color: var(--primary);">Resolusi Disyorkan: 1280x720</span>
               </div>
             </div>
@@ -1339,18 +1340,18 @@
               <li class="substep-item">
                 <span class="substep-number">1</span>
                 <div class="substep-content">
-                  <div class="substep-title">Cucuk USB ke PC Makmal & Jalankan Delima.Provision</div>
+                  <div class="substep-title">Cucuk USB & klik dua kali <code>1_Sediakan_Makmal.exe</code></div>
                   <div class="substep-desc">
-                    Log masuk sebagai akaun Administrator di PC makmal. Buka pemacu USB, klik kanan pada <code>Delima.Provision.exe</code> dan pilih <strong>"Run as administrator"</strong>.
+                    Klik <strong>Yes</strong> apabila Windows meminta kebenaran pentadbir. Tidak perlu jalankan pemasang (Setup.exe) pada PC makmal — alat ini memasang pelancar, ikon Desktop dan permulaan automatik sendiri.
                   </div>
                 </div>
               </li>
               <li class="substep-item">
                 <span class="substep-number">2</span>
                 <div class="substep-content">
-                  <div class="substep-title">Pilih Pakej & Masukkan Kata Laluan Pentadbir</div>
+                  <div class="substep-title">Taip Kata Laluan Pentadbir & tekan Enter</div>
                   <div class="substep-desc">
-                    Pilih fail <code>school.dlmpack</code> dan taipkan <strong>Kata Laluan Pentadbir</strong> yang telah anda tetapkan di Langkah 5.
+                    Fail <code>school.dlmpack</code> dikesan secara automatik dan kursor sudah berada di kotak kata laluan. Pelayar web mengikut tetapan Alat Pentadbir; tukar hanya melalui <em>Tetapan lanjutan</em> jika perlu.
                   </div>
                 </div>
               </li>
@@ -1366,9 +1367,9 @@
               <li class="substep-item">
                 <span class="substep-number">4</span>
                 <div class="substep-content">
-                  <div class="substep-title">Tetapan Dasar Pelayar & Pemasaan PC Perlahan (Opt-in Policies)</div>
+                  <div class="substep-title">Tiada Perubahan Tetapan Pelayar</div>
                   <div class="substep-desc">
-                    <code>Delima.Provision</code> secara automatik melumpuhkan pop-up simpan kata laluan, penterjemahan automatik, dan saranan PWA pada Chrome & Edge. Sekiranya PC makmal anda berprestasi rendah, pemasaan pengesahan UIA secara automatik dilanjutkan untuk mengelakkan ralat masa tamat (*timeout*).
+                    <code>Delima.Provision</code> tidak lagi mengubah dasar Chrome/Edge atau menyekat laman web. Jika PC disediakan dengan versi 2.3 atau terdahulu, klik <strong>🔓 Padam sekatan pelayar lama</strong> sekali untuk membuang sekatan lama.
                   </div>
                 </div>
               </li>
@@ -1436,7 +1437,7 @@ E:\Delima.Provision.exe --pack E:\school.dlmpack</code></pre>
                 <img src="assets/screenshots/langkah-09-pendrive-guide-text.png" alt="Panduan Persediaan Pantas PC Makmal DELIMa" style="max-width: 580px; border-radius: 6px; border: 1px solid var(--border-color); box-shadow: 0 4px 14px rgba(0,0,0,0.1); display: block;">
               </div>
               <div class="mockup-caption">
-                <span>Rajah 10.2: Panduan persediaan pantas 4 langkah untuk Guru Penyelaras ICT pada setiap PC Makmal Komputer.</span>
+                <span>Rajah 10.2: Fail BACA_SAYA pada pendrive — klik dua kali, Yes, kata laluan, Enter.</span>
               </div>
             </div>
 
@@ -1470,7 +1471,7 @@ E:\Delima.Provision.exe --pack E:\school.dlmpack</code></pre>
       </div>
 
       <!-- ====================================================================
-           LANGKAH 11: Pengukuhan Keselamatan & Mod Kiosk
+           LANGKAH 11: Kemas Kini Senarai Murid dari Jauh
            ==================================================================== -->
       <div id="step-card-11" class="step-container" data-step="11">
         <article class="step-card">
@@ -1479,48 +1480,51 @@ E:\Delima.Provision.exe --pack E:\school.dlmpack</code></pre>
               <div class="step-badge-circle">11</div>
               <div>
                 <div class="step-meta-phase">Fasa 4: Penyeragaman Makmal</div>
-                <h2 class="step-title">Ujian Keselamatan Storan & Pengukuhan AppLocker (Pilihan)</h2>
+                <h2 class="step-title">Kemas Kini Senarai Murid dari Jauh (Tanpa Pendrive)</h2>
               </div>
             </div>
-            <span class="step-target-tag">🛡️ Ujian Sekatan Fail</span>
+            <span class="step-target-tag">☁️ Satu Pautan, Semua PC</span>
           </div>
 
           <div class="step-card-body">
             <p class="instruction-lead">
-              Lakukan ujian pengesahan keselamatan untuk memastikan akaun murid biasa tidak dapat membaca atau menyalin fail kelayakan makmal.
+              Tukar nama murid, e-mel atau kata laluan tanpa pergi ke setiap PC makmal. Anda simpan fail <code>school.dlmpack</code> di Google Drive atau OneDrive, dan setiap PC makmal menyemaknya sendiri setiap jam.
             </p>
 
             <ul class="substep-list">
               <li class="substep-item">
                 <span class="substep-number">1</span>
                 <div class="substep-content">
-                  <div class="substep-title">Ujian Sekatan Hak Akses (*Access Denied Test*)</div>
+                  <div class="substep-title">Muat naik pakej ke Google Drive / OneDrive</div>
                   <div class="substep-desc">
-                    Log keluar daripada akaun pentadbir dan log masuk sebagai akaun <strong>Murid biasa</strong>. Tekan <code>Win + R</code>, taipkan arahan di bawah dan tekan Enter:
+                    Muat naik <code>school.dlmpack</code> yang dieksport di Langkah 9. Klik <em>Kongsi</em> → <em>Sesiapa yang mempunyai pautan</em> → <em>Salin pautan</em>. Fail ini disulitkan dengan kata laluan pentadbir, jadi pautan tidak mendedahkan data murid.
                   </div>
                 </div>
               </li>
-            </ul>
-
-            <div class="code-box">
-              <div class="code-header">
-                <span class="code-title">Ujian Membuka Fail Storan Menggunakan Notepad:</span>
-                <button class="btn-copy" data-copy-text='notepad "C:\ProgramData\DELIMa Launcher\credentials.dat"'>Salin</button>
-              </div>
-              <pre><code>notepad "C:\ProgramData\DELIMa Launcher\credentials.dat"</code></pre>
-            </div>
-
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 12px 0;">
-              <strong>Keputusan Yang Dikehendaki:</strong> Notepad mestilah memaparkan dialog ralat <span style="color: var(--crimson); font-weight: 700;">"Access is denied" (Akses Ditolak)</span>. Ini membuktikan senarai kawalan capaian NTFS (ACL) berfungsi sepenuhnya melindungi data murid.
-            </p>
-
-            <ul class="substep-list" style="margin-top: 18px;">
               <li class="substep-item">
                 <span class="substep-number">2</span>
                 <div class="substep-content">
-                  <div class="substep-title">Pengukuhan Tambahan Melalui AppLocker (Disyorkan)</div>
+                  <div class="substep-title">Tampal pautan dalam Alat Pentadbir</div>
                   <div class="substep-desc">
-                    Bagi makmal dengan Windows Enterprise atau Education, jalankan skrip pengukuhan AppLocker untuk menghalang murid daripada menjalankan fail program luaran daripada pemacu USB atau direktori Temp.
+                    Buka <code>Delima.Admin.exe</code> → Langkah 6 <strong>Destinasi &amp; Tetapan</strong> → kotak <strong>Kemas Kini Jauh</strong>. Tampal pautan, kemudian eksport semula pakej dan <strong>gantikan fail di Drive</strong> (guna <em>Urus versi → Muat naik versi baharu</em> supaya pautan kekal sama).
+                  </div>
+                </div>
+              </li>
+              <li class="substep-item">
+                <span class="substep-number">3</span>
+                <div class="substep-content">
+                  <div class="substep-title">Sediakan PC makmal sekali sahaja</div>
+                  <div class="substep-desc">
+                    Jalankan <code>Delima.Provision.exe</code> dengan pakej yang mengandungi pautan (Langkah 10). PC akan mendaftar tugasan berjadual <em>DELIMa Kemas Kini Senarai Murid</em> yang berjalan setiap jam dan semasa komputer dihidupkan.
+                  </div>
+                </div>
+              </li>
+              <li class="substep-item">
+                <span class="substep-number">4</span>
+                <div class="substep-content">
+                  <div class="substep-title">Kemas kini seterusnya</div>
+                  <div class="substep-desc">
+                    Kemas kini fail CSV, jalankan Alat Pentadbir, eksport, dan gantikan fail di Drive. Dalam masa sejam (atau selepas PC dihidupkan semula) semua PC makmal menggunakan senarai baharu. Jika internet terputus, PC terus menggunakan senarai sedia ada.
                   </div>
                 </div>
               </li>
@@ -1528,42 +1532,18 @@ E:\Delima.Provision.exe --pack E:\school.dlmpack</code></pre>
 
             <div class="code-box">
               <div class="code-header">
-                <span class="code-title">Skrip Pengaktifan AppLocker (Administrator PowerShell):</span>
-                <button class="btn-copy" data-copy-target="cmdAppLocker">Salin Skrip</button>
+                <span class="code-title">Kemas kini serta-merta pada satu PC (PowerShell Pentadbir):</span>
+                <button class="btn-copy" data-copy-target="cmdRemoteUpdate">Salin Arahan</button>
               </div>
-              <pre><code id="cmdAppLocker"># Pastikan perkhidmatan Application Identity berjalan
-Set-Service -Name "AppIDSvc" -StartupType Automatic
-Start-Service -Name "AppIDSvc"</code></pre>
+              <pre><code id="cmdRemoteUpdate">schtasks /Run /TN "DELIMa Kemas Kini Senarai Murid"
+# Semak keputusan:
+Get-Content "C:\ProgramData\DELIMa Launcher\remote-update.log" -Tail 5</code></pre>
             </div>
 
-            <!-- Screenshot / Placeholder Mockup -->
-            <div class="screenshot-container">
-              <div class="mockup-window-bar">
-                <div class="mockup-dots">
-                  <span class="mockup-dot red"></span>
-                  <span class="mockup-dot yellow"></span>
-                  <span class="mockup-dot green"></span>
-                </div>
-                <div class="mockup-title">Ujian Keselamatan — Access is Denied pada Akaun Murid</div>
-                <div>📷 Tangkapan Skrin 11</div>
-              </div>
-              <div class="mockup-body">
-                <img src="assets/screenshots/langkah-11-ujian-keselamatan.png" alt="Ujian Sekatan Keselamatan Access is Denied" class="screenshot-img" onload="this.parentElement.classList.add('has-image')" onerror="this.parentElement.classList.remove('has-image'); this.style.display='none'">
-                <div class="image-placeholder-fallback">
-                  <div class="placeholder-icon-wrap">🚫</div>
-                  <span class="placeholder-badge">Placeholder Tangkapan Skrin</span>
-                  <div class="placeholder-title">Paparan Ralat "Access is Denied" Semasa Ujian Akses Murid</div>
-                  <p class="placeholder-meta">
-                    Tangkapan skrin dialog Notepad Windows memaparkan amaran Access Denied apabila akaun murid cuba mengakses fail <code>credentials.dat</code> secara langsung.
-                  </p>
-                  <div class="placeholder-file-tag">📁 docs/assets/screenshots/langkah-11-ujian-keselamatan.png</div>
-                </div>
-              </div>
-              <div class="mockup-caption">
-                <span>Rajah 11.1: Pengesahan sekatan keselamatan NTFS ACL pada akaun murid.</span>
-                <span style="font-size: 0.72rem; color: var(--primary);">Resolusi Disyorkan: 1280x720</span>
-              </div>
-            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin: 12px 0;">
+              <strong>Mahu guna rangkaian sekolah sahaja?</strong> Letak fail di folder kongsi (contoh <code>\\pelayan\delima\school.dlmpack</code>) dan tampal laluan itu sebagai pautan.
+              Untuk mematikan kemas kini jauh, kosongkan kotak pautan dan sediakan semula PC dengan pakej baharu.
+            </p>
 
             <div class="step-checklist-box">
               <div class="checklist-title">
@@ -1572,11 +1552,11 @@ Start-Service -Name "AppIDSvc"</code></pre>
               <ul class="checklist-items">
                 <li class="checklist-item" data-chk-id="chk-11-1">
                   <div class="custom-checkbox">✓</div>
-                  <span>Ujian Notepad pada akaun murid menghasilkan amaran "Access is denied".</span>
+                  <span>Pautan Drive/OneDrive dikongsi sebagai "Sesiapa yang mempunyai pautan" dan ditampal di Alat Pentadbir.</span>
                 </li>
                 <li class="checklist-item" data-chk-id="chk-11-2">
                   <div class="custom-checkbox">✓</div>
-                  <span>PC Makmal disahkan selamat daripada percubaan akses fail kelayakan.</span>
+                  <span><code>remote-update.log</code> pada PC makmal menunjukkan "Tiada perubahan" atau "Senarai murid dikemas kini".</span>
                 </li>
               </ul>
             </div>
@@ -1787,7 +1767,7 @@ Start-Service -Name "AppIDSvc"</code></pre>
                     <ul style="margin-top: 6px; padding-left: 18px; line-height: 1.6;">
                       <li><strong>Log Masuk Segera (Bypass Single Student):</strong> Log masuk murid berkenaan secara langsung tanpa memerlukan PIN gambar.</li>
                       <li><strong>Tukar PIN Gambar Murid:</strong> Mengemaskini simbol kata laluan gambar murid tersebut secara setempat di PC berkenaan.</li>
-                      <li><strong>Keluar ke Desktop Windows:</strong> Menutup mod Kiosk untuk kegunaan penyelenggaraan atau tetapan Windows.</li>
+                      <li><strong>Keluar ke Desktop Windows:</strong> Menutup pelancar untuk kegunaan penyelenggaraan atau tetapan Windows.</li>
                     </ul>
                   </div>
                 </div>

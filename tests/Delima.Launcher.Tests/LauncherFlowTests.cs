@@ -450,22 +450,6 @@ public class LauncherFlowTests
         Assert.NotEmpty(sedangVm.StatusMessage);
     }
 
-    [Fact]
-    public void MainWindow_KioskMode_PreventsCloseUnlessForceClosed()
-    {
-        RunInSta(() =>
-        {
-            var kioskWindow = new MainWindow(isKiosk: true);
-            Assert.True(kioskWindow.IsKiosk);
-
-            // Attempt normal close
-            kioskWindow.Close();
-
-            // ForceClose allows clean exit
-            kioskWindow.ForceClose();
-        });
-    }
-
     private static void RunInSta(Action action)
     {
         Exception? ex = null;

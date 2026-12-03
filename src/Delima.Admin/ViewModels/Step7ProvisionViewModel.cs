@@ -398,13 +398,17 @@ public sealed partial class Step7ProvisionViewModel : ObservableObject
                 "PANDUAN PERSEDIAAN PANTAS PC MAKMAL DELIMa\r\n" +
                 "=====================================================================\r\n\r\n" +
                 "Langkah Penyediaan untuk Guru Penyelaras ICT:\r\n\r\n" +
-                "1. Palamkan pendrive ini pada setiap PC Makmal Komputer.\r\n" +
-                "2. Buka pendrive dan klik dua kali pada fail:\r\n" +
-                "   -> '1_Sediakan_Makmal.exe'\r\n\r\n" +
-                "3. Masukkan Kata Laluan Pentadbir yang telah anda tetapkan.\r\n" +
-                "4. Klik butang besar '🚀 Sediakan Komputer Ini Sekarang'.\r\n\r\n" +
-                "Selesai! Sistem akan memasang aplikasi Pelancar DELIMa,\r\n" +
-                "mencipta pintasan Desktop secara automatik, dan mengunci storan murid.\r\n" +
+                "Untuk setiap PC makmal (kira-kira 1 minit, tiada pemasang lain diperlukan):\r\n\r\n" +
+                "1. Palamkan pendrive dan klik dua kali '1_Sediakan_Makmal.exe'.\r\n" +
+                "2. Klik 'Yes' apabila Windows meminta kebenaran pentadbir.\r\n" +
+                "3. Taip Kata Laluan Pentadbir dan tekan Enter.\r\n" +
+                "4. Klik 'Selesai & Keluar', cabut pendrive, ke PC seterusnya.\r\n\r\n" +
+                "Pelancar DELIMa dipasang, ikon Desktop dicipta, dan pelancar dibuka\r\n" +
+                "secara automatik semasa murid log masuk Windows.\r\n\r\n" +
+                "Jika Kemas Kini Jauh diaktifkan di Alat Pentadbir, ini kali terakhir\r\n" +
+                "anda perlu ke setiap PC: senarai murid baharu dimuat turun sendiri.\r\n\r\n" +
+                "PC dengan Deep Freeze / Reboot Restore: 'Thaw' dahulu sebelum persediaan,\r\n" +
+                "dan kecualikan folder C:\\ProgramData\\DELIMa Launcher.\r\n" +
                 "=====================================================================\r\n";
             File.WriteAllText(readmePath, readmeContent, Encoding.UTF8);
         }

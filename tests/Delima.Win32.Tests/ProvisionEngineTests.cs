@@ -460,11 +460,27 @@ public class ProvisionEngineTests : IDisposable
         string[] args = ["--kiosk", "--no-install", "--no-shortcut", "--no-policy", "--install-dir", @"D:\CustomApp"];
         var options = ProvisionOptions.Parse(args);
 
-        Assert.True(options.EnableKioskStartup);
+        Assert.True(options.EnableAutoStart);
         Assert.False(options.InstallLauncher);
         Assert.False(options.CreateDesktopShortcut);
-        Assert.False(options.ApplyBrowserPolicies);
         Assert.Equal(@"D:\CustomApp", options.InstallDestinationPath);
+    }
+
+    [Fact]
+    public void ProvisionOptions_Parsing_UpdateAndAutostart()
+    {
+        var options = ProvisionOptions.Parse(["--update", "--target-dir", @"C:\Store", "--autostart"]);
+
+        Assert.True(options.RunRemoteUpdate);
+        Assert.True(options.EnableAutoStart);
+        Assert.Equal(@"C:\Store", options.TargetDirectory);
+    }
+
+    [Fact]
+    public void RemoteUpdate_Run_WithoutConfig_ReturnsNotFound_AndLeavesStoreAlone()
+    {
+        Assert.Equal(ProvisionEngine.ExitInvalidArgsOrNotFound, RemoteUpdate.Run(_testDirectory));
+        Assert.False(File.Exists(Path.Combine(_testDirectory, "credentials.dat")));
     }
 
     [Fact]
@@ -483,8 +499,7 @@ public class ProvisionEngineTests : IDisposable
             LauncherSourcePath = sourceExe,
             InstallDestinationPath = tempDestDir,
             CreateDesktopShortcut = false,
-            EnableKioskStartup = false,
-            ApplyBrowserPolicies = false
+            EnableAutoStart = false
         };
 
         using var outWriter = new StringWriter();

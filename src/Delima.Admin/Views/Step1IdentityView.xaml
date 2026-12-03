@@ -219,7 +219,7 @@
                                 <TextBlock Text=" (Pembaruan masa nyata)" FontSize="11" Foreground="{StaticResource Ink3Brush}" Margin="6,0,0,0" VerticalAlignment="Center" />
                             </StackPanel>
                             <Border Grid.Column="1" Background="#EFF6FF" CornerRadius="10" Padding="8,2">
-                                <TextBlock Text="Skrin Kiosk Murid" FontSize="10" FontWeight="Bold" Foreground="#1D4ED8" />
+                                <TextBlock Text="Skrin Murid" FontSize="10" FontWeight="Bold" Foreground="#1D4ED8" />
                             </Border>
                         </Grid>
                     </Border>
